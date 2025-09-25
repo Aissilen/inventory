@@ -1,0 +1,34 @@
+.responsive-card {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.responsive-card__icon {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+.responsive-card__controls {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .responsive-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .responsive-card__icon {
+    margin-bottom: 8px;
+  }
+
+  .responsive-card__controls {
+    margin-top: 6px;
+  }
+}
