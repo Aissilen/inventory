@@ -48,7 +48,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue';
-  import { UIButton, UICard } from '@shared/ui';
+  import { UIButton, UICard } from '@/shared/ui';
   import { useItemsStore } from '@/entities/item';
 
   interface InventoryCardProps {

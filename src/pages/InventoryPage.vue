@@ -7,10 +7,9 @@
 
 <script setup lang="ts">
   import { onMounted } from 'vue';
-  import Items from '@widgets/Items.vue';
-  import Inventory from '@widgets/Inventory.vue';
-  import { useInventoryStore } from '@entities/inventory';
-  import { useItemsStore } from '@entities/item';
+  import { Items, Inventory } from '@/widgets';
+  import { useInventoryStore } from '@/entities/inventory';
+  import { useItemsStore } from '@/entities/item';
 
   const inventoryStore = useInventoryStore();
   const itemsStore = useItemsStore();

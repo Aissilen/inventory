@@ -4,8 +4,8 @@
 </template>
 
 <script setup lang="ts">
-  import InventoryPage from '@pages/InventoryPage.vue';
-  import { ThemeSwitcher } from '@features/themes';
+  import { InventoryPage } from '@/pages';
+  import { ThemeSwitcher } from '@/features/themes';
 </script>
 
 <style scoped></style>

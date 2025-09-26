@@ -26,7 +26,7 @@
 </template>
 
 <script setup lang="ts">
-  import { UIButton, UICard } from '@shared/ui';
+  import { UIButton, UICard } from '@/shared/ui';
 
   defineProps<{
     name: string;
