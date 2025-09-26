@@ -7,7 +7,10 @@ const mockInventory: InventoryItem[] = [
 
 export function fetchInventory(): Promise<InventoryItem[]> {
   return new Promise((resolve) => {
-    setTimeout(() => resolve(mockInventory), 500);
+    setTimeout(() => {
+      console.log('получили', mockInventory);
+      resolve(mockInventory);
+    }, 500);
   });
 }
 

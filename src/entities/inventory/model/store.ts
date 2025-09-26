@@ -29,9 +29,7 @@ export const useInventoryStore = defineStore('inventory', () => {
   );
 
   async function loadInventory() {
-    console.log('loadInventory');
     items.value = await loadWithLocalStorage(storageKey, fetchInventory);
-    console.log(items.value);
   }
 
   function addItem(id: string, quantity = 1) {

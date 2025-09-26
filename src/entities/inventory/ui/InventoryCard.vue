@@ -2,11 +2,11 @@
   <UICard class="inventory-card">
     <div class="inventory-card__header">
       <img
-        :src="icon"
+        :src="item?.icon || ''"
         alt=""
         class="inventory-card__icon"
       />
-      <div class="inventory-card__name">{{ name }}</div>
+      <div class="inventory-card__name">{{ item?.name || '' }}</div>
     </div>
 
     <div class="inventory-card__stats">
@@ -16,7 +16,7 @@
       </div>
       <div class="stat">
         ⚖️ Вес:
-        <b>{{ (weight * quantity).toFixed(1) }}</b>
+        <b>{{ itemWeight }}</b>
       </div>
     </div>
 
@@ -47,22 +47,29 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue';
   import { UIButton, UICard } from '@shared/ui';
+  import { useItemsStore } from '@/entities/item';
 
   interface InventoryCardProps {
-    name: string;
-    icon: string;
-    weight: number;
+    id: string;
     quantity: number;
   }
 
-  defineProps<InventoryCardProps>();
+  const props = defineProps<InventoryCardProps>();
 
   defineEmits<{
     (e: 'increment'): void;
     (e: 'decrement'): void;
     (e: 'remove'): void;
   }>();
+
+  const itemsStore = useItemsStore();
+  const item = itemsStore.getItemById(props.id);
+
+  const itemWeight = computed(() =>
+    ((item?.weight || 0) * props.quantity).toFixed(1),
+  );
 </script>
 
 <style scoped>

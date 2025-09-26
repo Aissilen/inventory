@@ -6,9 +6,7 @@
       <InventoryCard
         v-for="inv in inventoryItems"
         :key="inv.id"
-        :name="getItemById(inv.id)?.name || ''"
-        :icon="getItemById(inv.id)?.icon || ''"
-        :weight="getItemById(inv.id)?.weight || 0"
+        :id="inv.id"
         :quantity="inv.quantity"
         @increment="increment(inv.id)"
         @decrement="decrement(inv.id)"
@@ -26,10 +24,8 @@
 <script setup lang="ts">
   import { storeToRefs } from 'pinia';
   import { useInventoryStore, InventoryCard } from '@/entities/inventory';
-  import { useItemsStore } from '@/entities/item';
 
   const inventoryStore = useInventoryStore();
-  const itemsStore = useItemsStore();
 
   const {
     items: inventoryItems,
@@ -37,7 +33,6 @@
     totalWeight,
   } = storeToRefs(inventoryStore);
 
-  const { getItemById } = itemsStore;
   const { increment, decrement, removeItem } = inventoryStore;
 </script>
 
