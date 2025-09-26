@@ -23,18 +23,27 @@
 
 <style scoped>
   .inventory-page {
-    display: flex;
-    gap: 16px;
-    padding: 16px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+
+    background: var(--color-bg);
+    min-height: 100vh;
+    color: var(--color-text);
+    padding-bottom: calc(80px + var(--spacing-lg));
   }
 
-  /* Адаптивность для мобильных */
-  @media (max-width: 768px) {
+  @media (max-width: 1024px) {
     .inventory-page {
-      flex-direction: column;
-      gap: 12px;
-      padding: 12px;
+      grid-template-columns: 1fr;
+      gap: var(--spacing-md);
+      padding: var(--spacing-md);
+      padding-bottom: calc(80px + var(--spacing-md));
     }
   }
 </style>

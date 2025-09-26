@@ -3,14 +3,29 @@ import { ref, computed } from 'vue';
 import type { InventoryItem } from './types';
 import { loadWithLocalStorage } from '@/shared/utils';
 import { fetchInventory, updateInventory } from '../api';
+import { useItemsStore } from '../../item';
 
 const storageKey = 'gameInventory';
 
 export const useInventoryStore = defineStore('inventory', () => {
+  const itemsStore = useItemsStore();
+  const { getItemById } = itemsStore;
+
   const items = ref<InventoryItem[]>([]);
 
   const totalQuantity = computed(() =>
     items.value.reduce((acc, i) => acc + i.quantity, 0),
+  );
+
+  const totalWeight = computed(() =>
+    parseFloat(
+      items.value
+        .reduce(
+          (acc, i) => acc + (getItemById(i.id)?.weight || 0) * i.quantity,
+          0,
+        )
+        .toFixed(1),
+    ),
   );
 
   async function loadInventory() {
@@ -58,6 +73,7 @@ export const useInventoryStore = defineStore('inventory', () => {
   return {
     items,
     totalQuantity,
+    totalWeight,
     loadInventory,
     addItem,
     removeItem,
